@@ -219,6 +219,12 @@ textarea {
   box-shadow: 0 10px 24px rgba(136, 106, 74, 0.35);
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .btn.ghost {
   background: var(--charcoal);
   color: var(--ink);
@@ -601,20 +607,24 @@ section {
   display: flex;
   gap: 10px;
   justify-content: center;
-  max-width: 560px;
+  max-width: 760px;
   margin: 0 auto;
   flex-wrap: wrap;
 }
 
 .home-waitlist-form input {
-  flex: 1 1 280px;
-  min-width: 220px;
+  flex: 1 1 220px;
+  min-width: 190px;
   padding: 12px 20px;
   border-radius: 30px;
   border: 1.5px solid var(--slate);
   background: var(--black);
   color: var(--ink);
   font-size: 0.92rem;
+}
+
+.home-waitlist-form input#quick-task-input {
+  flex: 1.5 1 280px;
 }
 
 .home-waitlist-form input::placeholder {

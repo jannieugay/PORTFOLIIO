@@ -133,20 +133,31 @@
 
         <div class="center">
           <form class="home-waitlist-form" id="quick-ping-form" novalidate>
+            <label class="sr-only" for="quick-email-input">Your email</label>
+            <input
+              id="quick-email-input"
+              name="email"
+              type="email"
+              placeholder="Your email"
+              autocomplete="email"
+              required
+            />
             <label class="sr-only" for="quick-task-input">What support do you need?</label>
             <input
               id="quick-task-input"
+              name="message"
               type="text"
               placeholder="e.g. Calendar & Google Workspace VA (15 hrs/wk)"
               required
             />
-            <button type="submit" class="btn">Email Jannie</button>
+            <button type="submit" class="btn">Send to Jannie</button>
           </form>
+          <p class="form-feedback" id="quick-feedback" role="status" aria-live="polite"></p>
           <p class="home-signup-note">
             <svg class="signup-note-arrow" viewBox="0 0 44 82" aria-hidden="true">
               <path d="M23 77C7 54 8 29 37 7M23 9L37 7L35 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>opens a pre-filled draft to</span>
+            <span>sends directly to</span>
             <span>ugayjannie@gmail.com :)</span>
           </p>
         </div>
@@ -343,29 +354,35 @@
           </p>
 
           <form class="contact-inline-form" id="inquiry-form" novalidate>
+            <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-row-2">
               <div class="field">
                 <label for="client-name">Your name</label>
-                <input id="client-name" type="text" placeholder="Alex Morgan" required />
+                <input id="client-name" name="name" type="text" placeholder="Alex Morgan" required />
               </div>
               <div class="field">
-                <label for="support-type">Support needed</label>
-                <select id="support-type">
-                  <option value="General Admin & Executive Assistance">General Admin &amp; Executive Assistance</option>
-                  <option value="Calendar & Booking Management">Calendar &amp; Booking Management</option>
-                  <option value="Google Workspace & File Organization">Google Workspace &amp; File Organization</option>
-                  <option value="Operations & Scheduling Coordination">Operations &amp; Scheduling Coordination</option>
-                </select>
+                <label for="client-email">Your email</label>
+                <input id="client-email" name="email" type="email" placeholder="alex@company.com" autocomplete="email" required />
               </div>
             </div>
 
             <div class="field">
+              <label for="support-type">Support needed</label>
+              <select id="support-type" name="supportType">
+                <option value="General Admin & Executive Assistance">General Admin &amp; Executive Assistance</option>
+                <option value="Calendar & Booking Management">Calendar &amp; Booking Management</option>
+                <option value="Google Workspace & File Organization">Google Workspace &amp; File Organization</option>
+                <option value="Operations & Scheduling Coordination">Operations &amp; Scheduling Coordination</option>
+              </select>
+            </div>
+
+            <div class="field">
               <label for="client-message">Project or role details</label>
-              <textarea id="client-message" rows="3" placeholder="Share your timezone, hours needed, and tools..." required></textarea>
+              <textarea id="client-message" name="message" rows="3" placeholder="Share your timezone, hours needed, and tools..." required></textarea>
             </div>
 
             <div class="cta-row center-row">
-              <button class="btn" type="submit">Compose Email to Jannie</button>
+              <button class="btn" id="inquiry-submit-btn" type="submit">Send Message to Jannie</button>
               <button class="btn ghost" type="button" id="copy-brief-btn">Copy brief</button>
               <button class="btn ghost copy-email-btn" type="button" data-email="ugayjannie@gmail.com">
                 <span class="copy-label">Copy ugayjannie@gmail.com</span>

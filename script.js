@@ -1,4 +1,8 @@
 (() => {
+  const OWNER_EMAIL = "ugayjannie@gmail.com";
+  const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${OWNER_EMAIL}`;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
 
@@ -9,7 +13,7 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toastEl.hidden = true;
-    }, 2800);
+    }, 3200);
   }
 
   async function copyText(text) {
@@ -28,7 +32,7 @@
     helper.remove();
   }
 
-  // Smooth scrolling marquee ribbon (inspired by Cindy Zhu's ribbon motion)
+  // Smooth scrolling marquee ribbon
   function initRibbons() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -75,7 +79,7 @@
   // Copy email buttons
   document.querySelectorAll(".copy-email-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const email = btn.dataset.email || "ugayjannie@gmail.com";
+      const email = btn.dataset.email || OWNER_EMAIL;
       const label = btn.querySelector(".copy-label");
       const original = label ? label.textContent : "";
 
@@ -113,79 +117,170 @@
     });
   });
 
-  // Quick availability ping form in Modern Love section
+  /**
+   * Sends a contact inquiry automatically to ugayjannie@gmail.com via FormSubmit AJAX.
+   * Falls back to opening the user's email app if opened from file:// or offline.
+   */
+  async function sendViaFormSubmit({ form, submitBtn, feedbackEl, payload, mailtoSubject, mailtoBody }) {
+    const setFeedback = (msg) => {
+      if (feedbackEl) feedbackEl.textContent = msg;
+    };
+
+    if (window.location.protocol === "file:") {
+      setFeedback("Direct sending requires an http(s) site (like GitHub Pages). Opening your email app instead...");
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(mailtoSubject)}&body=${encodeURIComponent(mailtoBody)}`;
+      return;
+    }
+
+    const originalLabel = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+    setFeedback("Sending your message to Jannie...");
+
+    try {
+      const response = await fetch(FORMSUBMIT_AJAX_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...payload,
+          _template: "table",
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      const succeeded = response.ok && (result.success === true || result.success === "true");
+
+      if (!succeeded) {
+        throw new Error(result.message || `Request failed (${response.status})`);
+      }
+
+      form.reset();
+      setFeedback(`Sent! Your inquiry was delivered to ${OWNER_EMAIL}.`);
+      showToast("Message sent to Jannie's email!");
+    } catch (err) {
+      const reason = err instanceof Error && err.message ? err.message : "Network error";
+      setFeedback(`Could not auto-send right now (${reason}). Please use Copy brief or email ${OWNER_EMAIL} directly.`);
+      showToast("Auto-send failed — try Copy brief");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    }
+  }
+
+  // Quick availability form
   const quickPingForm = document.getElementById("quick-ping-form");
+  const quickFeedback = document.getElementById("quick-feedback");
   if (quickPingForm) {
-    quickPingForm.addEventListener("submit", (event) => {
+    quickPingForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const input = document.getElementById("quick-task-input");
-      const task = input ? input.value.trim() : "";
+      const emailInput = document.getElementById("quick-email-input");
+      const taskInput = document.getElementById("quick-task-input");
+      const submitBtn = quickPingForm.querySelector('button[type="submit"]');
+
+      const email = emailInput ? emailInput.value.trim() : "";
+      const task = taskInput ? taskInput.value.trim() : "";
+
+      if (!EMAIL_RE.test(email)) {
+        if (quickFeedback) quickFeedback.textContent = "Please enter a valid email address so Jannie can reply.";
+        if (emailInput) emailInput.focus();
+        return;
+      }
       if (!task) {
-        showToast("Tell Jannie briefly what VA support you need.");
-        if (input) input.focus();
+        if (quickFeedback) quickFeedback.textContent = "Please add a short note about the VA support you need.";
+        if (taskInput) taskInput.focus();
         return;
       }
 
-      const subject = `VA Support Inquiry — ${task.slice(0, 60)}`;
-      const body = `Hi Jannie,\n\nI'm looking for Virtual Assistant support with:\n${task}\n\nLet's connect!`;
-      window.location.href = `mailto:ugayjannie@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      await sendViaFormSubmit({
+        form: quickPingForm,
+        submitBtn,
+        feedbackEl: quickFeedback,
+        payload: {
+          _subject: `Quick VA Inquiry from ${email}`,
+          email,
+          message: task,
+        },
+        mailtoSubject: `Quick VA Inquiry — ${task.slice(0, 60)}`,
+        mailtoBody: `From: ${email}\n\n${task}`,
+      });
     });
   }
 
-  // Closing contact form
+  // Full closing contact form
   const inquiryForm = document.getElementById("inquiry-form");
   const copyBriefBtn = document.getElementById("copy-brief-btn");
   const feedbackEl = document.getElementById("form-feedback");
 
-  function buildInquiryPayload() {
+  function readInquiryFields() {
     const name = document.getElementById("client-name")?.value.trim() || "";
+    const email = document.getElementById("client-email")?.value.trim() || "";
     const supportType = document.getElementById("support-type")?.value || "Virtual Assistant Support";
     const message = document.getElementById("client-message")?.value.trim() || "";
+    const honey = inquiryForm?.querySelector('input[name="_honey"]')?.value || "";
 
-    if (!name || !message) {
-      return null;
-    }
-
-    const subject = `VA Inquiry (${supportType}) — from ${name}`;
-    const body = [
-      "Hi Jannie,",
-      "",
-      `Name: ${name}`,
-      `Support Needed: ${supportType}`,
-      "",
-      "Details:",
-      message,
-    ].join("\n");
-
-    return { subject, body };
+    return { name, email, supportType, message, honey };
   }
 
   if (inquiryForm) {
-    inquiryForm.addEventListener("submit", (event) => {
+    inquiryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const payload = buildInquiryPayload();
-      if (!payload) {
-        if (feedbackEl) feedbackEl.textContent = "Please enter your name and project details first.";
+      const { name, email, supportType, message, honey } = readInquiryFields();
+
+      if (honey) return; // Honeypot spam trap
+
+      if (!name || !EMAIL_RE.test(email) || !message) {
+        if (feedbackEl) {
+          feedbackEl.textContent = "Please enter your name, a valid email address, and project details.";
+        }
         return;
       }
 
-      const mailtoUrl = `mailto:ugayjannie@gmail.com?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
-      if (feedbackEl) {
-        feedbackEl.textContent = "Opening your email app with the pre-filled inquiry...";
-      }
-      window.location.href = mailtoUrl;
+      const submitBtn = document.getElementById("inquiry-submit-btn");
+      await sendViaFormSubmit({
+        form: inquiryForm,
+        submitBtn,
+        feedbackEl,
+        payload: {
+          _subject: `VA Portfolio Inquiry (${supportType}) — ${name}`,
+          name,
+          email,
+          support_needed: supportType,
+          message,
+        },
+        mailtoSubject: `VA Inquiry (${supportType}) — from ${name}`,
+        mailtoBody: `Hi Jannie,\n\nName: ${name}\nReply-To: ${email}\nSupport Needed: ${supportType}\n\nDetails:\n${message}`,
+      });
     });
   }
 
   if (copyBriefBtn) {
     copyBriefBtn.addEventListener("click", async () => {
-      const payload = buildInquiryPayload();
-      if (!payload) {
+      const { name, email, supportType, message } = readInquiryFields();
+      if (!name || !message) {
         if (feedbackEl) feedbackEl.textContent = "Please enter your name and project details to copy the brief.";
         return;
       }
 
-      const fullText = `To: ugayjannie@gmail.com\nSubject: ${payload.subject}\n\n${payload.body}`;
+      const fullText = [
+        `To: ${OWNER_EMAIL}`,
+        `Subject: VA Inquiry (${supportType}) — from ${name}`,
+        "",
+        `Name: ${name}`,
+        email ? `Email: ${email}` : "",
+        `Support Needed: ${supportType}`,
+        "",
+        message,
+      ]
+        .filter((line, idx, arr) => line !== "" || arr[idx - 1] !== "")
+        .join("\n");
+
       try {
         await copyText(fullText);
         if (feedbackEl) feedbackEl.textContent = "Inquiry brief copied—paste it into any email or messaging app.";
