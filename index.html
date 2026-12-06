@@ -3,530 +3,385 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jannie Ugay — General Admin &amp; Executive Virtual Assistant</title>
-  <meta name="description" content="Portfolio of Jannie Ugay, General Admin &amp; Executive Assistant specializing in calendar management, Google Workspace administration, booking systems, and streamlined operations." />
-  <meta property="og:title" content="Jannie Ugay — General Admin &amp; Executive Virtual Assistant" />
+  <title>Jannie Ugay · General Admin &amp; Executive Virtual Assistant</title>
+  <meta name="description" content="Portfolio of Jannie Ugay, General Admin &amp; Executive Assistant specializing in calendar management, Google Workspace, booking systems, and streamlined operations." />
+  <meta property="og:title" content="Jannie Ugay · General Admin &amp; Executive Virtual Assistant" />
   <meta property="og:description" content="Dedicated professional skilled in streamlining operations, scheduling, file organization, and Google Workspace support." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@400;700&family=Caveat:wght@500;700&family=Patrick+Hand&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Jannie Ugay home">
-        <span class="brand-mark" aria-hidden="true">JU</span>
-        <span class="brand-text">
-          <span class="brand-name">Jannie Ugay</span>
-          <span class="brand-role">Virtual &amp; Executive Assistant</span>
-        </span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary navigation">
+  <!-- ============ NAV ============ -->
+  <header class="topbar" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top">Jannie Ugay<span class="dot">.</span></a>
+      <nav class="nav" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
         <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="btn btn-ghost btn-sm" href="assets/Jannie-Ugay-Resume.pdf" target="_blank" rel="noopener">
-          Resume PDF
-        </a>
-        <a class="btn btn-primary btn-sm" href="#contact">Hire Me</a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="#services">Services</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-        <a class="mobile-resume-link" href="assets/Jannie-Ugay-Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+        <a href="assets/Jannie-Ugay-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="#contact" class="btn nav-cta">Work with me</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="availability-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Available for Remote VA &amp; Executive Admin Roles</span>
-          </div>
-
-          <h1 class="hero-title">
-            Streamlined operations &amp; dependable executive support.
+  <main id="main" tabindex="-1">
+    <!-- ============ HERO ============ -->
+    <div class="wrap">
+      <section class="hero home-hero">
+        <div>
+          <span class="hi">Hi, I'm Jannie</span>
+          <h1>
+            <span>Streamlined</span>
+            <span>operations &amp; <em class="ai-or">VA support</em></span>
           </h1>
 
-          <p class="hero-subtitle">
-            I’m <strong>Jannie Ugay</strong>, a General Admin &amp; Executive Assistant with a Bachelor of Science in Information Technology. I help busy teams and founders stay organized through reliable calendar management, structured Google Workspace systems, and proactive workflow coordination.
-          </p>
-
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#contact">
-              <span>Start a Conversation</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a class="btn btn-secondary" href="assets/Jannie-Ugay-Resume.pdf" download="Jannie-Ugay-Resume.pdf">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Download Resume</span>
-            </a>
-            <button class="btn btn-ghost copy-email-btn" type="button" data-email="ugayjannie@gmail.com">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M3 10.5V3.5C3 2.94772 3.44772 2.5 4 2.5H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <span class="copy-label">Copy Email</span>
-            </button>
-          </div>
-
-          <dl class="hero-highlights">
-            <div class="highlight-item">
-              <dt>Core Focus</dt>
-              <dd>General Admin &amp; Executive Assistance</dd>
-            </div>
-            <div class="highlight-item">
-              <dt>Primary Suite</dt>
-              <dd>Google Workspace &amp; Calendar Systems</dd>
-            </div>
-            <div class="highlight-item">
-              <dt>Degree</dt>
-              <dd>B.S. Information Technology (2024)</dd>
-            </div>
-          </dl>
-        </div>
-
-        <aside class="hero-profile-wrap" aria-label="Jannie Ugay profile card">
-          <div class="profile-card">
-            <div class="profile-card-top">
-              <span class="mono-tag">PROFILE // VA-2026</span>
-              <span class="profile-verified">Remote-Ready</span>
-            </div>
-
-            <div class="profile-media">
-              <div class="profile-backdrop">
+          <!-- Mobile Polaroid (visible on small screens) -->
+          <div class="mobile-face">
+            <div class="polaroid-mini">
+              <div class="polaroid-photo-frame">
                 <img
                   src="assets/jannie-profile.png"
-                  alt="Portrait of Jannie Ugay in a navy blazer and tie"
+                  alt="Jannie Ugay in a navy blazer and tie"
                   width="140"
                   height="213"
-                  loading="eager"
                 />
               </div>
-            </div>
-
-            <div class="profile-card-body">
-              <h2 class="profile-name">Jannie Ugay</h2>
-              <p class="profile-title">General Admin &amp; Executive Assistant</p>
-              <p class="profile-summary">
-                “Dedicated professional skilled in streamlining operations and support.”
-              </p>
-
-              <ul class="profile-tags" aria-label="Core competencies">
-                <li>Calendar Management</li>
-                <li>Google Workspace</li>
-                <li>Booking Systems</li>
-                <li>File Organization</li>
-              </ul>
-
-              <div class="profile-footer">
-                <a class="profile-email-link" href="mailto:ugayjannie@gmail.com">
-                  ugayjannie@gmail.com
-                </a>
-              </div>
+              <span class="sticker s-mini" aria-hidden="true">Remote-ready ✨</span>
             </div>
           </div>
-        </aside>
-      </div>
-    </section>
 
-    <!-- Services Section -->
-    <section class="section section-alt" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">What I Deliver</span>
-          <h2 class="section-title">Virtual Assistant Support Built for Clarity</h2>
-          <p class="section-lead">
-            Structured day-to-day administration backed by hands-on scheduling coordination and an IT foundation.
+          <p class="lead">
+            I’m a General Admin &amp; Executive Assistant with a Bachelor of Science in Information Technology. I help busy founders and teams stay organized through calendar management, structured Google Workspace systems, and proactive workflow support.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn" href="#contact">Work with me</a>
+            <a class="btn ghost" href="assets/Jannie-Ugay-Resume.pdf" download="Jannie-Ugay-Resume.pdf">Download Resume</a>
+            <button class="btn ghost copy-email-btn" type="button" data-email="ugayjannie@gmail.com">
+              <span class="copy-label">Copy email</span>
+            </button>
+          </div>
+
+          <div class="statstrip" aria-label="Key credentials">
+            <span class="m"><b>Focus:</b> General Admin &amp; EA</span>
+            <span class="m"><b>Suite:</b> Google Workspace</span>
+            <span class="m"><b>Degree:</b> BSIT (2024)</span>
+          </div>
+        </div>
+
+        <!-- Desktop Taped Polaroid -->
+        <div class="photo-wrap">
+          <div class="polaroid">
+            <div class="polaroid-photo-frame">
+              <img
+                src="assets/jannie-profile.png"
+                alt="Portrait of Jannie Ugay"
+                width="140"
+                height="213"
+              />
+            </div>
+            <span class="cap">Jannie Ugay · VA</span>
+            <div class="sticker s1">BSIT 2024</div>
+            <div class="sticker s2">Remote-ready ✨</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SCROLLING TERRACOTTA/BLUSH RIBBON ============ -->
+    <div class="growth-ribbon" role="region" aria-label="Core Virtual Assistant skills and focus areas">
+      <p class="ribbon-accessible">
+        Calendar Management. Google Workspace. Booking Systems. Task Scheduling. File Organization. Workflow Bottleneck Resolution. Project Management. Team Lead. Bachelor of Science in Information Technology. Timely &amp; Efficient Delivery.
+      </p>
+      <div class="growth-ribbon-window" aria-hidden="true">
+        <div class="growth-ribbon-track">
+          <p class="growth-ribbon-copy">
+            <span class="ribbon-point">Calendar Management<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">Google Workspace<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">Booking Systems<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">Task Scheduling<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">File Organization<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">Workflow Bottleneck Resolution<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">Project &amp; Team Lead<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+            <span class="ribbon-point">Timely Delivery<svg class="ribbon-star" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C13.1 9.3 14.7 10.9 24 12C14.7 13.1 13.1 14.7 12 24C10.9 14.7 9.3 13.1 0 12C9.3 10.9 10.9 9.3 12 0Z"/></svg></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ QUICK AVAILABILITY / DIRECT INQUIRY BAND ============ -->
+    <section class="home-club-signup">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="home-club-logo" viewBox="0 0 64 64" width="60" height="60" fill="none" aria-hidden="true">
+            <rect x="10" y="14" width="44" height="38" rx="9" stroke="currentColor" stroke-width="3.2"/>
+            <path d="M21 9V18M43 9V18M10 26H54" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M23 36L29 42L42 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="eyebrow">open for remote roles</span>
+          <h2>Executive &amp; General Admin Support</h2>
+          <p>
+            Need a detail-oriented Virtual Assistant to keep calendars conflict-free, files structured, and daily tasks on track? Reach out directly below.
           </p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="4" width="18" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M8 2.5V5.5M16 2.5V5.5M3 9.5H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M8 14H12M8 17.5H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Calendar &amp; Booking Management</h3>
-            <p>
-              Coordinating appointments, managing booking systems, and maintaining clean, conflict-free task schedules so nothing slips through the cracks.
-            </p>
-            <ul class="service-bullets">
-              <li>Appointment &amp; meeting scheduling</li>
-              <li>Booking system administration</li>
-              <li>Task deadline tracking</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M4 6.5C4 5.39543 4.89543 4.5 6 4.5H10L12 6.5H18C19.1046 6.5 20 7.39543 20 8.5V17.5C20 18.6046 19.1046 19.5 18 19.5H6C4.89543 19.5 4 18.6046 4 17.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M8.5 13H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Google Workspace &amp; File Systems</h3>
-            <p>
-              Structuring digital folders, naming conventions, and shared documents across Google Workspace so teams find what they need in seconds.
-            </p>
-            <ul class="service-bullets">
-              <li>Drive &amp; shared folder organization</li>
-              <li>Docs, Sheets &amp; Calendar upkeep</li>
-              <li>Clean documentation handoffs</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M4 12H9L11 7L14 17L16 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Workflow &amp; Bottleneck Resolution</h3>
-            <p>
-              Spotting operational friction early, reorganizing messy processes, and keeping multi-person deliverables moving steadily toward completion.
-            </p>
-            <ul class="service-bullets">
-              <li>Workflow bottleneck troubleshooting</li>
-              <li>Cross-team task follow-through</li>
-              <li>Process standardization</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-            </div>
-            <h3>Project &amp; Tech-Savvy Support</h3>
-            <p>
-              Applying a B.S. Information Technology background to lead project timelines, onboard quickly to new software, and support digital operations.
-            </p>
-            <ul class="service-bullets">
-              <li>Project &amp; team lead coordination</li>
-              <li>Timely milestone delivery</li>
-              <li>Fast adaptation to IT &amp; SaaS tools</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Achievement Section -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-header split-header">
-          <div>
-            <span class="section-eyebrow">Track Record</span>
-            <h2 class="section-title">Work Experience &amp; Achievements</h2>
-          </div>
-          <p class="section-lead">
-            Hands-on leadership in scheduling, booking coordination, file organization, and timely project delivery.
-          </p>
-        </div>
-
-        <div class="experience-list">
-          <article class="exp-card">
-            <div class="exp-meta">
-              <span class="exp-date">Jan 2025 – Present</span>
-              <span class="exp-badge exp-badge-active">Current Role</span>
-            </div>
-            <div class="exp-content">
-              <div class="exp-heading">
-                <h3>Project Manager &amp; Team Lead</h3>
-                <p class="exp-org">School Project Initiatives</p>
-              </div>
-              <p class="exp-desc">
-                Managed booking systems and task schedules efficiently while guiding team execution to keep initiatives aligned and on time.
-              </p>
-              <div class="exp-tags">
-                <span>Booking Systems</span>
-                <span>Task Scheduling</span>
-                <span>Team Leadership</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-meta">
-              <span class="exp-date">Jan 2025 – Jun 2026</span>
-              <span class="exp-badge">Operations</span>
-            </div>
-            <div class="exp-content">
-              <div class="exp-heading">
-                <h3>Operations &amp; Scheduling Coordinator</h3>
-                <p class="exp-org">Academic Group Projects</p>
-              </div>
-              <p class="exp-desc">
-                Organized files and resolved workflow bottlenecks quickly, maintaining clear structure and momentum across collaborative deliverables.
-              </p>
-              <div class="exp-tags">
-                <span>File Organization</span>
-                <span>Workflow Optimization</span>
-                <span>Scheduling</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="achievement-banner" role="region" aria-label="Highlighted achievement">
-          <div class="achievement-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3L14.4 7.86L19.76 8.64L15.88 12.42L16.8 17.76L12 15.24L7.2 17.76L8.12 12.42L4.24 8.64L9.6 7.86L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <div class="center">
+          <form class="home-waitlist-form" id="quick-ping-form" novalidate>
+            <label class="sr-only" for="quick-task-input">What support do you need?</label>
+            <input
+              id="quick-task-input"
+              type="text"
+              placeholder="e.g. Calendar & Google Workspace VA (15 hrs/wk)"
+              required
+            />
+            <button type="submit" class="btn">Email Jannie</button>
+          </form>
+          <p class="home-signup-note">
+            <svg class="signup-note-arrow" viewBox="0 0 44 82" aria-hidden="true">
+              <path d="M23 77C7 54 8 29 37 7M23 9L37 7L35 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-          </div>
-          <div>
-            <span class="achievement-label">Core Achievement</span>
-            <p class="achievement-text">
-              Successfully led projects, ensuring timely and efficient delivery.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills & Tools Section -->
-    <section class="section section-alt" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Capabilities</span>
-          <h2 class="section-title">Skills &amp; Operational Readiness</h2>
-          <p class="section-lead">
-            Explore how my core administrative tools, project practices, and IT training translate into daily virtual assistant support.
+            <span>opens a pre-filled draft to</span>
+            <span>ugayjannie@gmail.com :)</span>
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="skills-tabs" role="tablist" aria-label="Skill categories">
-          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="all">
-            All Capabilities
-          </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="admin">
-            Admin &amp; Scheduling
-          </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="workspace">
-            Google Workspace &amp; Files
-          </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="ops">
-            Operations &amp; IT
-          </button>
+    <!-- ============ SERVICES & SKILLS CARDS ============ -->
+    <section class="home-featured" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">what i bring to your team</span>
+          <h2>Capabilities &amp; VA Services</h2>
+          <p>Core administrative skills and practical IT training designed to keep operations running smoothly.</p>
         </div>
 
-        <div class="skills-grid" id="skills-grid">
-          <article class="skill-card" data-category="admin">
-            <div class="skill-card-head">
-              <h3>Calendar Management</h3>
-              <span class="skill-pill">Core Skill</span>
-            </div>
-            <p>Structuring daily schedules, booking slots, reminders, and meeting logistics without double-bookings.</p>
+        <div class="skills-tabs" role="tablist" aria-label="Filter capabilities">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="all">All</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="admin">Scheduling &amp; Bookings</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="workspace">Google Workspace</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="ops">Operations &amp; IT</button>
+        </div>
+
+        <div class="grid3" id="skills-grid">
+          <article class="fcard" data-category="admin">
+            <span class="ic gi-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 2.5V5.5M16 2.5V5.5M3 9.5H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M8 14H12M8 17.5H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Calendar Management</h3>
+            <p>Structured appointment scheduling, reminders, and conflict-free daily calendar upkeep.</p>
+            <span class="read">Core skill →</span>
           </article>
 
-          <article class="skill-card" data-category="workspace">
-            <div class="skill-card-head">
-              <h3>Google Workspace</h3>
-              <span class="skill-pill">Core Skill</span>
-            </div>
-            <p>Managing Google Calendar, Drive, Docs, and Sheets to keep shared team records tidy and accessible.</p>
+          <article class="fcard" data-category="workspace">
+            <span class="ic gi-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6.5C4 5.4 4.9 4.5 6 4.5H10L12 6.5H18C19.1 6.5 20 7.4 20 8.5V17.5C20 18.6 19.1 19.5 18 19.5H6C4.9 19.5 4 18.6 4 17.5V6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M8.5 13H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Google Workspace</h3>
+            <p>Keeping Drive folders, Docs, Sheets, and shared calendars neat, searchable, and team-ready.</p>
+            <span class="read">Core skill →</span>
           </article>
 
-          <article class="skill-card" data-category="admin">
-            <div class="skill-card-head">
-              <h3>Booking Systems &amp; Task Schedules</h3>
-              <span class="skill-pill">Applied</span>
-            </div>
-            <p>Maintaining intake bookings and structured task timelines so teams know what is due and when.</p>
+          <article class="fcard" data-category="admin">
+            <span class="ic gi-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 11L11 13L15 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <h3>Booking Systems &amp; Schedules</h3>
+            <p>Managing intake bookings and structured task timelines so priorities stay clear and on time.</p>
+            <span class="read">Applied experience →</span>
           </article>
 
-          <article class="skill-card" data-category="workspace">
-            <div class="skill-card-head">
-              <h3>Digital File Organization</h3>
-              <span class="skill-pill">Applied</span>
-            </div>
-            <p>Creating logical folder hierarchies and clear file tracking to eliminate time lost searching for assets.</p>
+          <article class="fcard" data-category="workspace">
+            <span class="ic gi-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M8 7H16M8 11H13M13 21H7C5.3 21 4 19.7 4 18V6C4 4.3 5.3 3 7 3H14L19 8V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 19L18 21L22 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Digital File Organization</h3>
+            <p>Logical folder structures and clean document organization so teammates never waste time hunting.</p>
+            <span class="read">Applied experience →</span>
           </article>
 
-          <article class="skill-card" data-category="ops">
-            <div class="skill-card-head">
-              <h3>Workflow Bottleneck Resolution</h3>
-              <span class="skill-pill">Applied</span>
-            </div>
-            <p>Identifying blockers across group tasks and coordinating quick fixes to protect delivery timelines.</p>
+          <article class="fcard" data-category="ops">
+            <span class="ic gi-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 12H8.5L10.5 7L13.5 17L15.5 12H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Workflow Bottleneck Resolution</h3>
+            <p>Identifying blockers early and untangling handoffs to keep group deliverables moving smoothly.</p>
+            <span class="read">Applied experience →</span>
           </article>
 
-          <article class="skill-card" data-category="ops">
-            <div class="skill-card-head">
-              <h3>IT &amp; Technical Literacy</h3>
-              <span class="skill-pill">BSIT 2024</span>
-            </div>
-            <p>Practical IT project and research background enabling fast onboarding to SaaS tools and digital systems.</p>
+          <article class="fcard" data-category="ops">
+            <span class="ic gi-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 20H16M12 17V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>IT &amp; Tech-Savvy Support</h3>
+            <p>B.S. Information Technology background with practical IT project and research experience.</p>
+            <span class="read">BSIT 2024 →</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Education Section -->
-    <section class="section" id="education">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Academic Background</span>
-          <h2 class="section-title">Education &amp; Technical Foundation</h2>
+    <div class="torn" aria-hidden="true"></div>
+
+    <!-- ============ ABOUT & EXPERIENCE ============ -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="about-split">
+          <div class="photo-wrap">
+            <div class="polaroid about-polaroid">
+              <div class="polaroid-photo-frame">
+                <img
+                  src="assets/jannie-profile.png"
+                  alt="Jannie Ugay portrait"
+                  width="140"
+                  height="213"
+                />
+              </div>
+              <span class="cap">Organized &amp; Reliable</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">about me &amp; experience</span>
+            <h2 class="about-title">Dedicated to streamlining operations and support</h2>
+            <p class="about-copy">
+              With a Bachelor of Science in Information Technology from Caraga State University and hands-on coordination experience, I bridge administrative care with technical fluency—keeping schedules, booking systems, and team workflows moving cleanly.
+            </p>
+
+            <div class="exp-stack">
+              <article class="exp-paper">
+                <div class="exp-paper-top">
+                  <h3>Project Manager &amp; Team Lead</h3>
+                  <span class="exp-pill active">Jan 2025 – Present</span>
+                </div>
+                <p class="exp-org">School Project Initiatives</p>
+                <p class="exp-detail">Managed booking systems and task schedules efficiently.</p>
+              </article>
+
+              <article class="exp-paper">
+                <div class="exp-paper-top">
+                  <h3>Operations &amp; Scheduling Coordinator</h3>
+                  <span class="exp-pill">Jan 2025 – Jun 2026</span>
+                </div>
+                <p class="exp-org">Academic Group Projects</p>
+                <p class="exp-detail">Organized files and resolved workflow bottlenecks quickly.</p>
+              </article>
+            </div>
+
+            <div class="achievement-note" role="region" aria-label="Achievement highlight">
+              <span class="achievement-star" aria-hidden="true">★</span>
+              <div>
+                <strong>Key Achievement:</strong> Successfully led projects, ensuring timely and efficient delivery.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="torn" aria-hidden="true"></div>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">academic foundation</span>
+          <h2>Education</h2>
+          <p>Grounded in Information Technology projects, research, and ICT extracurricular leadership.</p>
         </div>
 
-        <div class="education-grid">
-          <article class="edu-card">
-            <div class="edu-top">
-              <span class="edu-year">2024</span>
-              <span class="edu-level">Higher Education</span>
-            </div>
+        <div class="grid2">
+          <article class="fcard tape">
+            <span class="edu-chip">2024</span>
             <h3>Caraga State University</h3>
             <p class="edu-degree">Bachelor of Science in Information Technology</p>
-            <p class="edu-detail">Engaged in practical IT projects and research.</p>
+            <p>Engaged in practical IT projects and research.</p>
           </article>
 
-          <article class="edu-card">
-            <div class="edu-top">
-              <span class="edu-year">Class of 2024</span>
-              <span class="edu-level">Senior High School</span>
-            </div>
+          <article class="fcard tape rose">
+            <span class="edu-chip">Class of 2024</span>
             <h3>Tubod National High School</h3>
             <p class="edu-degree">Senior High School</p>
-            <p class="edu-detail">Active in ICT-related extracurricular activities.</p>
+            <p>Active in ICT-related extracurricular activities.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <span class="section-eyebrow">Get In Touch</span>
-          <h2 class="section-title">Need reliable VA support for your operations?</h2>
-          <p class="section-lead">
-            Reach out directly for General Admin, Executive Assistance, Calendar Management, or Google Workspace support roles.
+    <!-- ============ CLOSING TAPED CONTACT CARD ============ -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="closing tape home-closing">
+          <span class="big">come say hi</span>
+          <h2>Let’s keep your operations running smoothly.</h2>
+          <p>
+            Available for General Admin, Executive Assistant, Calendar Management, and Google Workspace VA roles.
           </p>
 
-          <div class="contact-cards">
-            <div class="contact-detail-card">
-              <span class="contact-detail-label">Direct Email</span>
-              <div class="contact-detail-row">
-                <a class="contact-detail-value" href="mailto:ugayjannie@gmail.com">ugayjannie@gmail.com</a>
-                <button class="btn btn-secondary btn-xs copy-email-btn" type="button" data-email="ugayjannie@gmail.com">
-                  <span class="copy-label">Copy</span>
-                </button>
+          <form class="contact-inline-form" id="inquiry-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="client-name">Your name</label>
+                <input id="client-name" type="text" placeholder="Alex Morgan" required />
+              </div>
+              <div class="field">
+                <label for="support-type">Support needed</label>
+                <select id="support-type">
+                  <option value="General Admin & Executive Assistance">General Admin &amp; Executive Assistance</option>
+                  <option value="Calendar & Booking Management">Calendar &amp; Booking Management</option>
+                  <option value="Google Workspace & File Organization">Google Workspace &amp; File Organization</option>
+                  <option value="Operations & Scheduling Coordination">Operations &amp; Scheduling Coordination</option>
+                </select>
               </div>
             </div>
 
-            <div class="contact-detail-card">
-              <span class="contact-detail-label">Resume Document</span>
-              <div class="contact-detail-row">
-                <span class="contact-detail-value">Jannie Ugay — CV (PDF)</span>
-                <a class="btn btn-secondary btn-xs" href="assets/Jannie-Ugay-Resume.pdf" download="Jannie-Ugay-Resume.pdf">
-                  Download
-                </a>
-              </div>
+            <div class="field">
+              <label for="client-message">Project or role details</label>
+              <textarea id="client-message" rows="3" placeholder="Share your timezone, hours needed, and tools..." required></textarea>
             </div>
-          </div>
+
+            <div class="cta-row center-row">
+              <button class="btn" type="submit">Compose Email to Jannie</button>
+              <button class="btn ghost" type="button" id="copy-brief-btn">Copy brief</button>
+              <button class="btn ghost copy-email-btn" type="button" data-email="ugayjannie@gmail.com">
+                <span class="copy-label">Copy ugayjannie@gmail.com</span>
+              </button>
+              <a class="btn ghost" href="assets/Jannie-Ugay-Resume.pdf" download="Jannie-Ugay-Resume.pdf">Resume PDF</a>
+            </div>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
         </div>
-
-        <form class="contact-form" id="inquiry-form" novalidate>
-          <h3>Send a Quick VA Inquiry</h3>
-          <p class="form-note">
-            Submitting opens your default email client pre-addressed to <strong>ugayjannie@gmail.com</strong> with your project brief.
-          </p>
-
-          <div class="form-field">
-            <label for="client-name">Your Name</label>
-            <input id="client-name" name="name" type="text" placeholder="e.g., Alex Morgan" required />
-          </div>
-
-          <div class="form-field">
-            <label for="support-type">Support Needed</label>
-            <select id="support-type" name="supportType">
-              <option value="General Admin & Executive Assistance">General Admin &amp; Executive Assistance</option>
-              <option value="Calendar & Booking Management">Calendar &amp; Booking Management</option>
-              <option value="Google Workspace & File Organization">Google Workspace &amp; File Organization</option>
-              <option value="Operations & Scheduling Coordination">Operations &amp; Scheduling Coordination</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="client-message">Project or Role Details</label>
-            <textarea
-              id="client-message"
-              name="message"
-              rows="4"
-              placeholder="Share your timezone, hours needed, and key tools or tasks..."
-              required
-            ></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary btn-full" type="submit">
-              Compose Email to Jannie
-            </button>
-            <button class="btn btn-ghost btn-full" type="button" id="copy-brief-btn">
-              Copy Brief to Clipboard
-            </button>
-          </div>
-
-          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Jannie Ugay</strong> · General Admin &amp; Executive Assistant
-      </div>
-      <div class="footer-links">
-        <a href="mailto:ugayjannie@gmail.com">ugayjannie@gmail.com</a>
-        <a href="assets/Jannie-Ugay-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
-        <a href="#top">Back to top</a>
-      </div>
-    </div>
+  <footer>
+    Jannie Ugay · <a href="mailto:ugayjannie@gmail.com">ugayjannie@gmail.com</a> · General Admin &amp; Executive Assistant
+    <div class="copyright">&copy; 2026 Jannie Ugay. Built with care.</div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

@@ -1,6 +1,4 @@
 (() => {
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mobileMenu = document.getElementById("mobile-menu");
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
 
@@ -30,21 +28,49 @@
     helper.remove();
   }
 
-  // Mobile navigation drawer
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", () => {
-      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!expanded));
-      mobileMenu.hidden = expanded;
-    });
+  // Smooth scrolling marquee ribbon (inspired by Cindy Zhu's ribbon motion)
+  function initRibbons() {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menuToggle.setAttribute("aria-expanded", "false");
-        mobileMenu.hidden = true;
-      });
+    document.querySelectorAll(".growth-ribbon").forEach((ribbon) => {
+      const track = ribbon.querySelector(".growth-ribbon-track");
+      const first = ribbon.querySelector(".growth-ribbon-copy");
+      if (!track || !first) return;
+
+      function sync() {
+        ribbon.classList.toggle("is-moving", !motion.matches);
+        if (motion.matches) {
+          ribbon.querySelectorAll(".growth-ribbon-duplicate").forEach((node) => node.remove());
+          return;
+        }
+
+        const width = first.getBoundingClientRect().width;
+        if (!width) return;
+
+        const needed = Math.max(2, Math.ceil(ribbon.clientWidth / width) + 1);
+        while (track.children.length < needed) {
+          const copy = first.cloneNode(true);
+          copy.classList.add("growth-ribbon-duplicate");
+          track.append(copy);
+        }
+        while (track.children.length > needed) {
+          track.lastElementChild.remove();
+        }
+
+        ribbon.style.setProperty("--ribbon-step", `${width}px`);
+        ribbon.style.setProperty("--ribbon-duration", `${Math.max(18, width / 38)}s`);
+      }
+
+      sync();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(sync);
+      }
+      window.addEventListener("resize", sync);
+      motion.addEventListener("change", sync);
     });
   }
+
+  initRibbons();
 
   // Copy email buttons
   document.querySelectorAll(".copy-email-btn").forEach((btn) => {
@@ -68,7 +94,7 @@
 
   // Skills filter tabs
   const tabButtons = document.querySelectorAll(".tab-btn");
-  const skillCards = document.querySelectorAll("#skills-grid .skill-card");
+  const skillCards = document.querySelectorAll("#skills-grid .fcard");
 
   tabButtons.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -87,7 +113,26 @@
     });
   });
 
-  // Contact form: compose mailto or copy brief
+  // Quick availability ping form in Modern Love section
+  const quickPingForm = document.getElementById("quick-ping-form");
+  if (quickPingForm) {
+    quickPingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.getElementById("quick-task-input");
+      const task = input ? input.value.trim() : "";
+      if (!task) {
+        showToast("Tell Jannie briefly what VA support you need.");
+        if (input) input.focus();
+        return;
+      }
+
+      const subject = `VA Support Inquiry — ${task.slice(0, 60)}`;
+      const body = `Hi Jannie,\n\nI'm looking for Virtual Assistant support with:\n${task}\n\nLet's connect!`;
+      window.location.href = `mailto:ugayjannie@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+
+  // Closing contact form
   const inquiryForm = document.getElementById("inquiry-form");
   const copyBriefBtn = document.getElementById("copy-brief-btn");
   const feedbackEl = document.getElementById("form-feedback");
@@ -103,12 +148,12 @@
 
     const subject = `VA Inquiry (${supportType}) — from ${name}`;
     const body = [
-      `Hi Jannie,`,
-      ``,
+      "Hi Jannie,",
+      "",
       `Name: ${name}`,
       `Support Needed: ${supportType}`,
-      ``,
-      `Details:`,
+      "",
+      "Details:",
       message,
     ].join("\n");
 
