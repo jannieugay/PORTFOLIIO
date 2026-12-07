@@ -290,4 +290,50 @@
       }
     });
   }
+
+  // Video showcase play/pause controls and fallback error reporting
+  const showcaseVideos = Array.from(document.querySelectorAll(".video-frame video"));
+  document.querySelectorAll(".video-play-btn").forEach((btn) => {
+    const videoId = btn.dataset.video;
+    const video = videoId ? document.getElementById(videoId) : null;
+    const statusEl = videoId ? document.querySelector(`[data-status-for="${videoId}"]`) : null;
+    const defaultLabel = btn.textContent;
+    if (!video) return;
+
+    btn.addEventListener("click", async () => {
+      if (video.paused) {
+        showcaseVideos.forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
+        try {
+          await video.play();
+          if (statusEl) statusEl.textContent = "";
+        } catch {
+          if (statusEl) {
+            statusEl.textContent = "Inline playback is unsupported in this viewer—click Open MP4 or open in Chrome/Edge.";
+          }
+        }
+      } else {
+        video.pause();
+      }
+    });
+
+    video.addEventListener("play", () => {
+      btn.textContent = "Pause";
+    });
+
+    video.addEventListener("pause", () => {
+      btn.textContent = defaultLabel;
+    });
+
+    video.addEventListener("ended", () => {
+      btn.textContent = defaultLabel;
+    });
+
+    video.addEventListener("error", () => {
+      if (statusEl) {
+        statusEl.textContent = "Could not decode MP4 inline here—click Open MP4 or preview in Chrome/Edge.";
+      }
+    });
+  });
 })();
